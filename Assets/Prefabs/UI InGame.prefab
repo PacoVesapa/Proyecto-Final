@@ -503,7 +503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ronda x/5
+  m_text: Ronda 0/5
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0a88c4cc132192e4b90c67cf6e70c658, type: 2}
   m_sharedMaterial: {fileID: -7734254076028662258, guid: 0a88c4cc132192e4b90c67cf6e70c658, type: 2}

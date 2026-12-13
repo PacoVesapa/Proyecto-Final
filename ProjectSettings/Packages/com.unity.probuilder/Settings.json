@@ -119,12 +119,12 @@
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Cube",
-                "value": "{\"m_Value\":{\"x\":-4.95233154296875,\"y\":-3.2283053398132326,\"z\":-16.05349349975586}}"
+                "value": "{\"m_Value\":{\"x\":-17.662593841552736,\"y\":3.554384231567383,\"z\":-25.94239044189453}}"
             },
             {
                 "type": "UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
                 "key": "ShapeBuilder.LastSize.Plane",
-                "value": "{\"m_Value\":{\"x\":8.917243957519532,\"y\":0.0,\"z\":6.1690826416015629}}"
+                "value": "{\"m_Value\":{\"x\":0.020946502685546876,\"y\":0.0,\"z\":0.02626800537109375}}"
             },
             {
                 "type": "UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
