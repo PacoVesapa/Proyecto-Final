@@ -19,6 +19,7 @@ public class ManejarEscena : MonoBehaviour
     }
     public void ReiniciarEscena()
     {
+        Debug.Log("Reiniciando escena...");
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         Time.timeScale = 1.0f;
     }
