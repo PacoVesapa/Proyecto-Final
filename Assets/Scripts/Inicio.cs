@@ -8,6 +8,7 @@ public class Inicio : MonoBehaviour
     {
         waveManager = FindFirstObjectByType<GeneradorDeOleadas>();
         BarreraSpawn.SetActive(false);
+        waveManager.enabled = false;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -15,7 +16,8 @@ public class Inicio : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             BarreraSpawn.SetActive(true);
+            waveManager.enabled = true;
+            gameObject.SetActive(false);
         }
-        waveManager.enabled = true;
     }
 }

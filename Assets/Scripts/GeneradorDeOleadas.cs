@@ -7,11 +7,12 @@ public class GeneradorDeOleadas : MonoBehaviour
     [Header("Configuración de Oleadas")]
     public Transform[] spawnPoints;        // Puntos de spawn en el mapa
     [Header("Prefabs de Enemigos")]
-    public GameObject normalEnemyPrefab;   // Enemigo normal (70% de probabilidad)
-    public GameObject bigEnemyPrefab;      // Enemigo grande (10% de probabilidad)
+    public GameObject normalEnemyPrefab;   // Enemigo normal (60% de probabilidad)
+    public GameObject bigEnemyPrefab;      // Enemigo grande (20% de probabilidad)
     public GameObject toxicEnemyPrefab;    // Enemigo tóxico (20% de probabilidad)
     [Header("Estado de la Ronda")]
     public int currentRound = 0;           // Ronda actual
+    public int totalRounds = 5;               // Total de rondas
     public TMP_Text TextoRonda;
     public int enemiesLeft;                // Enemigos que quedan vivos en la ronda
     public TMP_Text TextoEnemigos;
@@ -19,23 +20,27 @@ public class GeneradorDeOleadas : MonoBehaviour
     private int enemiesSpawnedSoFar;       // Cuántos se han creado ya
     private float spawnInterval = 2.0f;    // Tiempo entre el spawn de cada enemigo
     private bool isSpawning = false;
-    public GameObject PanelVictoria;
+    public PuntajeManager manager;
     void Start()
     {
+        manager = FindFirstObjectByType<PuntajeManager>();
         NextRound();
     }
 
     void Update()
     {
         // Si no está spawneando y ya no quedan enemigos, empieza la siguiente ronda
-        if (!isSpawning && enemiesLeft <= 0 && currentRound < 5)
+        if (!isSpawning && enemiesLeft <= 0)
         {
-            NextRound();
+            if (totalRounds == 0 || currentRound < totalRounds)
+            {
+                NextRound();
+            }
         }
-        else if (currentRound >= 5 && enemiesLeft <= 0)
+        else if (totalRounds != 0 && currentRound >= totalRounds && enemiesLeft <= 0)
         {
             Debug.Log("¡Has ganado!");
-            PanelVictoria.SetActive(true);
+            manager.Victoria();
             Time.timeScale = 0f; // Pausa el juego
         }
     }
@@ -43,9 +48,22 @@ public class GeneradorDeOleadas : MonoBehaviour
     void NextRound()
     {
         currentRound++;
-        TextoRonda.text = "Ronda: " + currentRound + "/5";
+        if (totalRounds == 0)
+        {
+            Debug.Log("Rondas infinitas activadas.");
+            TextoRonda.text = "Ronda: " + currentRound + "/∞";
+        }
+        else
+        {
+            TextoRonda.text = "Ronda: " + currentRound + "/" + totalRounds;
+        }
+
         // Cada ronda hay más enemigos que la anterior
         enemiesToSpawn = Mathf.RoundToInt(currentRound * 3.5f + 5);
+        if (enemiesToSpawn > 40)
+        {
+            enemiesToSpawn = 40;
+        }
         enemiesLeft = enemiesToSpawn;
         enemiesSpawnedSoFar = 0;
         ActualizarTextoEnemigos();
@@ -80,17 +98,17 @@ public class GeneradorDeOleadas : MonoBehaviour
         float randomChance = Random.Range(0f, 100f);
         GameObject prefabToSpawn;
 
-        if (randomChance <= 70f)
+        if (randomChance <= 60f)
         {
-            prefabToSpawn = normalEnemyPrefab; // 70% de probabilidad (de 0 a 70)
+            prefabToSpawn = normalEnemyPrefab; // 60% de probabilidad (de 0 a 60)
         }
-        else if (randomChance > 70f && randomChance <= 90f)
+        else if (randomChance > 60f && randomChance <= 80f)
         {
-            prefabToSpawn = toxicEnemyPrefab;    // 20% de probabilidad (de 70.01 a 90)
+            prefabToSpawn = toxicEnemyPrefab;    // 20% de probabilidad (de 60.01 a 80)
         }
         else
         {
-            prefabToSpawn = bigEnemyPrefab;  // 10% de probabilidad (de 90.01 a 100)
+            prefabToSpawn = bigEnemyPrefab;  // 20% de probabilidad (de 80.01 a 100)
         }
 
         GameObject newEnemy = Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);

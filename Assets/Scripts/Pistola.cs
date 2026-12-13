@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class Pistola : MonoBehaviour
@@ -10,6 +11,9 @@ public class Pistola : MonoBehaviour
     public Transform proyectilSpawnPoint;
     public float ShootForce = 20f;
     public ParticleSystem efectoDisparo;
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip sonidoDisparo;
     private void Start()
     {
         jugadorMuerto = false;
@@ -36,7 +40,7 @@ public class Pistola : MonoBehaviour
         {
             return;
         }
-
+        audioSource.PlayOneShot(sonidoDisparo);
         Ray rayo = camara.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         Vector3 puntoObjetivo = rayo.origin + rayo.direction * 100f;
         if (Physics.Raycast(rayo, out RaycastHit hit, 100f))

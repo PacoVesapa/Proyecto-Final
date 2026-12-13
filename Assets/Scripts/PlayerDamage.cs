@@ -152,7 +152,7 @@ public class PlayerDamage : MonoBehaviour
         Pistola.jugadorMuerto = true;
         StopAllCoroutines();
         curacion = null;
-        puntaje.FinalizarPartida();
+        puntaje.FinalizarPartidaMuerte();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0f;
