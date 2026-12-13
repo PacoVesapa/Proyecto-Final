@@ -36,13 +36,14 @@ public class GeneradorDeOleadas : MonoBehaviour
             {
                 NextRound();
             }
+            else if (totalRounds != 0 && currentRound >= totalRounds && enemiesLeft <= 0)
+            {
+                Debug.Log("¡Has ganado!");
+                manager.Victoria();
+                Time.timeScale = 0f; // Pausa el juego
+            }
         }
-        else if (totalRounds != 0 && currentRound >= totalRounds && enemiesLeft <= 0)
-        {
-            Debug.Log("¡Has ganado!");
-            manager.Victoria();
-            Time.timeScale = 0f; // Pausa el juego
-        }
+        
     }
 
     void NextRound()

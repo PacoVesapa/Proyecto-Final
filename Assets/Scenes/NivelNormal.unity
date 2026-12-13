@@ -4725,6 +4725,10 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 8338988565591873055}
+    - target: {fileID: 2272335009651176964, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3404374313997752156, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: audioSource
       value: 
@@ -4741,6 +4745,26 @@ PrefabInstance:
       propertyPath: sonidoDisparo
       value: 
       objectReference: {fileID: 8300000, guid: a1d64ab23f7f0cd4bbe3ed9e71c01412, type: 3}
+    - target: {fileID: 7103764416739879643, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_Height
+      value: 2.9322333
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103764416739879643, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_Radius
+      value: 1.468086
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103764416739879643, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_Center.x
+      value: -0.005408407
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103764416739879643, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_Center.y
+      value: -0.46610937
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103764416739879643, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_Center.z
+      value: 0.0000004796006
+      objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395077, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_Name
       value: PlayerFollowCamera

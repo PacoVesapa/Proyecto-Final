@@ -19,6 +19,7 @@ public class ReceiveDamage : MonoBehaviour
     [HideInInspector] public PuntajeManager puntajemanager;
     [HideInInspector] public ControlarArmas controlador;
     [HideInInspector] public EnemyNavigation navegacion;
+    private bool HaMuerto = false;
     float burnDuration = 5f;
     public GameObject Bateria;
     public enum EstadoEnemigo
@@ -40,7 +41,7 @@ public class ReceiveDamage : MonoBehaviour
     }
     private void OnCollisionEnter(Collision other)
     {
-        if (estadoActual == EstadoEnemigo.Muerto)
+        if (estadoActual == EstadoEnemigo.Muerto || HaMuerto)
             return;
         if (other.gameObject.CompareTag("Projectile"))
         {
@@ -68,6 +69,8 @@ public class ReceiveDamage : MonoBehaviour
     }
     public void CambiarEstado(EstadoEnemigo nuevoEstado)
     {
+        if (HaMuerto)
+            return;
         estadoActual = nuevoEstado;
         switch (estadoActual)
         {
@@ -79,6 +82,7 @@ public class ReceiveDamage : MonoBehaviour
                 break;
 
             case EstadoEnemigo.Muerto:
+                HaMuerto = true;
                 StartCoroutine(Death());
                 break;
         }
@@ -115,12 +119,12 @@ public class ReceiveDamage : MonoBehaviour
     }
     public IEnumerator Death()
     {
+        hitbox.enabled = false;
         if (waveManager != null)
         {
             waveManager.EnemyDied();
         }
         puntajemanager.SumarPuntos(100);
-        hitbox.enabled = false;
         agent.speed = 0;
         navegacion.isAlive = false;
         enemyAnimator.SetBool("IsDead", true);
