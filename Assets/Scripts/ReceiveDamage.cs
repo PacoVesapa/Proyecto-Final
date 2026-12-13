@@ -113,7 +113,6 @@ public class ReceiveDamage : MonoBehaviour
             CambiarEstado(EstadoEnemigo.Vivo);
         }
     }
-    //Un sistema de que cuando muera, antes de destruirlo, suelte una bateria en su lugar
     public IEnumerator Death()
     {
         if (waveManager != null)

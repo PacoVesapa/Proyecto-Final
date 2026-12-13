@@ -11,6 +11,7 @@ public class ControlarArmas : MonoBehaviour
     private bool usandoLanzallamas = false;
     public static float energiaActual = 0;
     public Image energiaBarra;
+    public GameObject TextoCambio;
 
     public void AgregarEnergia(float cantidad)
     {
@@ -20,6 +21,14 @@ public class ControlarArmas : MonoBehaviour
             energiaActual = 100;
         }
         energiaBarra.fillAmount = energiaActual / 100f;
+        if (energiaActual == 100)
+        {
+            TextoCambio.SetActive(true);
+        }
+        else
+        {
+            TextoCambio.SetActive(false);
+        }
     }
     void Start()
     {
@@ -30,6 +39,7 @@ public class ControlarArmas : MonoBehaviour
     {
         if (energiaActual == 100)
         {
+            TextoCambio.SetActive(false);
             usandoLanzallamas = true;
             pistola.SetActive(false);
             lanzallamas.SetActive(true);
